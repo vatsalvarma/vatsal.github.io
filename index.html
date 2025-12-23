@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vatsal Varma | Java Developer</title>
+
+<style>
+/* ===== THEME VARIABLES ===== */
+:root {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: rgba(30, 41, 59, 0.75);
+  --accent: #22c55e;
+}
+
+.light {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card: rgba(226, 232, 240, 0.85);
+}
+
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: 0.3s;
+}
+
+/* ===== LIVE BACKGROUND LAYERS ===== */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg, #2563eb, #0f172a, #22c55e);
+  background-size: 400% 400%;
+  animation: gradient 18s ease infinite;
+  z-index: -3;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating bubbles */
+.bg-bubbles span {
+  position: fixed;
+  bottom: -150px;
+  width: 40px;
+  height: 40px;
+  background: rgba(34,197,94,0.2);
+  border-radius: 50%;
+  animation: float 25s linear infinite;
+  z-index: -2;
+}
+
+.bg-bubbles span:nth-child(1){left:10%;animation-duration:20s;}
+.bg-bubbles span:nth-child(2){left:30%;width:60px;height:60px;}
+.bg-bubbles span:nth-child(3){left:50%;width:80px;height:80px;animation-duration:30s;}
+.bg-bubbles span:nth-child(4){left:70%;}
+.bg-bubbles span:nth-child(5){left:85%;animation-duration:35s;}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: .6; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Mouse glow */
+.glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(34,197,94,0.25), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== HEADER ===== */
+header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 3.2rem;
+}
+
+header p {
+  margin: 15px 0;
+  opacity: .9;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  background: var(--accent);
+  color: #022c22;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 900px;
+  margin: auto;
+  padding: 70px 20px;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Glass cards */
+.card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+/* Skills */
+.skills span {
+  display: inline-block;
+  margin: 8px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 25px;
+  opacity: .8;
+}
+
+/* Toggle */
+.toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 18px;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LIVE BACKGROUNDS -->
+<div class="bg-gradient"></div>
+<div class="bg-bubbles">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="glow" id="glow"></div>
+
+<button class="toggle" onclick="toggleTheme()">🌙</button>
+
+<header>
+  <h1>Vatsal Varma</h1>
+  <p>Java Developer | Spring Boot Fresher</p>
+  <div class="buttons">
+    <a href="#contact" class="btn">Contact</a>
+    <a href="Vatsal_Varma_Resume.pdf" class="btn outline" download>Resume</a>
+  </div>
+</header>
+
+<section class="section">
+  <h2>About Me</h2>
+  <div class="card">
+    Passionate Java fresher skilled in Core Java, Spring Boot, REST APIs and MySQL.
+    I enjoy building backend systems and learning new technologies.
+  </div>
+</section>
+
+<section class="section">
+  <h2>Skills</h2>
+  <div class="card skills">
+    <span>Java</span><span>Spring Boot</span><span>REST APIs</span>
+    <span>MySQL</span><span>HTML</span><span>CSS</span><span>Git</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Projects</h2>
+  <div class="card">
+    <h3>Student Management System</h3>
+    <p>Java + MySQL CRUD application</p>
+  </div>
+  <div class="card">
+    <h3>Spring Boot REST API</h3>
+    <p>Backend REST API project</p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    Email: vatsalvarma@gmail.com <br><br>
+    LinkedIn | GitHub
+  </div>
+</section>
+
+<footer>© 2025 Vatsal Varma</footer>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+/* Mouse glow */
+const glow = document.getElementById("glow");
+document.addEventListener("mousemove", e => {
+  glow.style.left = e.pageX - 150 + "px";
+  glow.style.top = e.pageY - 150 + "px";
+});
+</script>
+
+</body>
+</html>
